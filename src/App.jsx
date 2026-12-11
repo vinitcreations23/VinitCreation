@@ -1,85 +1,46 @@
-import { useEffect } from 'react';
-import Navbar from './components/Navbar';
-import Marquee from './components/Marquee';
-import Footer from './components/Footer';
-import Hero from './sections/Hero';
-import Stats from './sections/Stats';
-import About from './sections/About';
-import Services from './sections/Services';
-import Process from './sections/Process';
-import Gallery from './sections/Gallery';
-import Contact from './sections/Contact';
+import { useEffect, useState } from 'react';
+import { ArrowRight, Check, Menu, Phone, ShieldCheck, Sparkles, Truck, X } from 'lucide-react';
 
-// Global scroll reveal observer
-function useScrollReveal() {
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('revealed');
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -60px 0px' }
-    );
+const phone = '919823498295';
+const quoteLink = `https://wa.me/${phone}?text=${encodeURIComponent('Hello Vinit Creations, I would like a quote for custom uniforms.')}`;
+const categories = [
+  { title: 'Corporate', label: 'Sharp. Consistent. On-brand.', image: '/images/image-2.png' },
+  { title: 'Healthcare', label: 'Comfort for every shift.', image: '/images/image-3.png' },
+  { title: 'Hospitality', label: 'Designed for memorable service.', image: '/images/image-1.png' },
+  { title: 'Industrial', label: 'Built to work as hard as you do.', image: '/images/image-6.jpg' },
+];
+const benefits = [
+  ['01', 'Design that fits your brand', 'Colours, trims, silhouettes and logo placement developed around your identity.'],
+  ['02', 'Sampling before production', 'Review fit, fabric and finish before your full order goes into production.'],
+  ['03', 'Reliable bulk fulfilment', 'Consistent sizing, quality checks and organised delivery for teams of every scale.'],
+];
 
-    const elements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
-    elements.forEach((el) => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, []);
+function Header() {
+  const [open, setOpen] = useState(false);
+  const links = [['Collections', 'collections'], ['Why us', 'why-us'], ['Process', 'process'], ['Contact', 'contact']];
+  return <>
+    <div className="announcement">Custom uniforms • Bulk orders • Pan-India delivery</div>
+    <header className="header">
+      <a href="#home" className="brand" aria-label="Vinit Creations home"><img src="/images/logo.png" alt="" /><span><strong>Vinit Creations</strong><small>Uniforms, made remarkable</small></span></a>
+      <nav className="desktop-nav">{links.map(([label,id]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav>
+      <div className="header-actions"><a href="tel:+919823498295" className="phone"><Phone size={17}/> +91 98234 98295</a><a href={quoteLink} target="_blank" rel="noreferrer" className="button button-dark">Get a quote <ArrowRight size={16}/></a><button className="menu-button" onClick={() => setOpen(true)} aria-label="Open menu"><Menu/></button></div>
+    </header>
+    <div className={`mobile-panel ${open ? 'open' : ''}`}><button onClick={() => setOpen(false)} aria-label="Close menu"><X/></button>{links.map(([label,id]) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>)}<a href={quoteLink} className="button button-accent">Get a quote</a></div>
+  </>;
 }
 
 export default function App() {
-  useScrollReveal();
-
-  return (
-    <div className="min-h-screen">
-      {/* Fixed Nav */}
-      <Navbar />
-
-      {/* Main Content */}
-      <main>
-        <Hero />
-        <Marquee />
-        <Stats />
-        <About />
-        <Services />
-        <Process />
-        <Gallery />
-        <Contact />
-      </main>
-
-      {/* Footer */}
-      <Footer />
-
-      {/* WhatsApp Floating Button */}
-      <a
-        href="https://wa.me/919823498295?text=Hello%20Vinit%20Creations!%20I%20would%20like%20to%20enquire%20about%20uniforms."
-        target="_blank"
-        rel="noopener noreferrer"
-        className="whatsapp-float"
-        aria-label="Chat with Vinit Creations on WhatsApp"
-        id="whatsapp-float-btn"
-      >
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
-          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.55 4.12 1.508 5.858L0 24l6.33-1.487A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.849 0-3.585-.497-5.086-1.368l-.361-.213-3.757.882.881-3.646-.235-.374A9.949 9.949 0 012 12c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10z"/>
-        </svg>
-      </a>
-
-      {/* Back to Top */}
-      <button
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        className="fixed bottom-28 right-7 z-40 w-10 h-10 rounded-full border border-[rgba(212,168,67,0.3)] bg-forest flex items-center justify-center text-gold hover:bg-gold hover:text-forest-deep transition-all duration-300 opacity-80 hover:opacity-100"
-        aria-label="Back to top"
-        id="back-to-top-btn"
-      >
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-          <path d="M18 15l-6-6-6 6"/>
-        </svg>
-      </button>
-    </div>
-  );
+  useEffect(() => {
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => entry.isIntersecting && entry.target.classList.add('visible')), { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+  return <div><Header/><main>
+    <section className="hero" id="home"><img className="hero-image" src="/images/hero-editorial.jpg" alt="Professionals wearing tailored corporate, healthcare, hospitality and industrial uniforms" /><div className="hero-shade"/><div className="hero-content reveal"><span className="eyebrow light"><Sparkles size={15}/> Made in Surat. Worn with pride.</span><h1>Uniforms that make<br/><em>your team</em> stand out.</h1><p>Thoughtfully designed, expertly made uniforms for businesses that care about how their people look, feel and perform.</p><div className="hero-buttons"><a href="#collections" className="button button-accent">Explore collections <ArrowRight size={17}/></a><a href={quoteLink} target="_blank" rel="noreferrer" className="button button-glass">Request a quote</a></div></div><div className="hero-proof"><span>500+<small>businesses served</small></span><span>50K+<small>uniforms delivered</small></span><span>50 pcs<small>starting quantity</small></span></div></section>
+    <section className="trust-strip"><div><ShieldCheck/> Quality checked</div><div><Sparkles/> Custom branding</div><div><Truck/> Delivery across India</div><div><Check/> Sample approval</div></section>
+    <section className="section collections" id="collections"><div className="section-heading reveal"><div><span className="eyebrow">Uniform collections</span><h2>Made for every<br/>working world.</h2></div><p>From boardrooms to hospital wards and factory floors, create a consistent team identity without compromising comfort.</p></div><div className="category-grid">{categories.map((item,i) => <article className="category-card reveal" key={item.title}><img src={item.image} alt={`${item.title} uniform collection`}/><div className="category-gradient"/><div className="category-copy"><small>0{i+1}</small><h3>{item.title}</h3><p>{item.label}</p><a href="#contact">View options <ArrowRight size={16}/></a></div></article>)}</div></section>
+    <section className="story section" id="why-us"><div className="story-image reveal"><img src="/images/craftsmanship.jpg" alt="Uniform maker measuring fabric in a Surat workshop"/><div className="image-note"><strong>Made with intent</strong><span>From first sketch to final stitch</span></div></div><div className="story-copy reveal"><span className="eyebrow">The Vinit standard</span><h2>Good uniforms do more than match.</h2><p className="lead">They create belonging, build trust and help people do their best work. That is why every Vinit uniform begins with your team—not a catalogue.</p><div className="benefits">{benefits.map(([n,t,d]) => <div className="benefit" key={n}><span>{n}</span><div><h3>{t}</h3><p>{d}</p></div></div>)}</div><a href="#process" className="text-link">See how we work <ArrowRight size={17}/></a></div></section>
+    <section className="process section" id="process"><div className="process-head reveal"><span className="eyebrow light">Simple by design</span><h2>From brief to delivery,<br/>without the guesswork.</h2></div><div className="steps">{[['01','Tell us what you need','Share your team, quantities, colours, timeline and brand details.'],['02','Approve your sample','We refine fabric, fit, details and branding before production.'],['03','We make & inspect','Your order is produced with batch-level consistency and quality control.'],['04','Receive with confidence','Your uniforms arrive organised and ready for your team.']].map(([n,t,d]) => <div className="step reveal" key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p></div>)}</div></section>
+    <section className="quote section" id="contact"><div className="quote-copy reveal"><span className="eyebrow">Let’s outfit your team</span><h2>Ready for uniforms your people will be proud to wear?</h2><p>Tell us what you need. We will help with fabric selection, design, sizing, branding and a clear quote.</p><div className="contact-list"><a href="tel:+919823498295"><Phone size={18}/> +91 98234 98295</a><a href="mailto:vinitcreations23@gmail.com">vinitcreations23@gmail.com</a><span>Udhana, Surat, Gujarat</span></div></div><form className="quote-card reveal" onSubmit={e => {e.preventDefault(); const f=new FormData(e.currentTarget); const msg=`Hello Vinit Creations! I am ${f.get('name')} from ${f.get('company')}. I need ${f.get('category')} uniforms, approx. ${f.get('quantity')} pieces. Phone: ${f.get('phone')}.`; window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`,'_blank');}}><div className="form-row"><label>Name<input name="name" required placeholder="Your name"/></label><label>Company<input name="company" required placeholder="Company name"/></label></div><div className="form-row"><label>Phone<input name="phone" required type="tel" placeholder="+91"/></label><label>Uniform type<select name="category" required defaultValue=""><option value="" disabled>Select</option><option>Corporate</option><option>Healthcare</option><option>Hospitality</option><option>School</option><option>Industrial</option><option>Sports</option></select></label></div><label>Approx. quantity<input name="quantity" placeholder="e.g. 250"/></label><button className="button button-accent" type="submit">Send enquiry on WhatsApp <ArrowRight size={17}/></button><small>We usually respond during business hours.</small></form></section>
+  </main><footer><div className="footer-brand"><img src="/images/logo.png" alt=""/><strong>Vinit Creations</strong></div><p>Custom uniforms made in Surat, delivered across India.</p><div><a href="#collections">Collections</a><a href="#why-us">Why us</a><a href="#contact">Contact</a><a href="https://www.instagram.com/vinit_with_creations/" target="_blank" rel="noreferrer">Instagram</a></div><small>© {new Date().getFullYear()} Vinit Creations. All rights reserved.</small></footer><a className="whatsapp" href={quoteLink} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp">Chat with us <ArrowRight size={17}/></a></div>;
 }
